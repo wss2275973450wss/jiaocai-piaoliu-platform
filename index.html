@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教材漂流——校园循环书屋</title>
+<meta name="description" content="让同一门课的卖家和买家找到对方。按专业+课程找二手教材，校内当面验书交付。">
+<style>
+:root{
+  --bg:#FAF7F0; --surface:#FFFFFF; --surface2:#F3EFE3;
+  --ink:#1E2B24; --muted:#66736A; --green:#1F4D3A; --green2:#2E6B50;
+  --gold:#B9975B; --gold-soft:#E7DCC3; --line:#E3DCCB;
+  --danger:#9C3B2E; --radius:16px;
+  --shadow:0 10px 30px rgba(31,77,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Songti SC","STSong","SimSun",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:40;background:rgba(250,247,240,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink)}
+.seal{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--green);
+  color:#F5EEDC;display:flex;align-items:center;justify-content:center;
+  font-family:"Songti SC","STSong",serif;font-size:19px;border:1px solid var(--gold)}
+.brand b{font-size:17px;letter-spacing:.06em;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.18em;white-space:nowrap}
+nav.main{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:999px;font-size:14px;white-space:nowrap}
+nav.main a:hover{background:var(--surface2)}
+.admin-btn{background:none;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+.admin-btn.on{color:var(--green);border-color:var(--gold);background:#FBF6E9;font-weight:600}
+
+/* 英雄区 */
+.hero{padding:52px 0 34px;text-align:center}
+.eyebrow{color:var(--gold);letter-spacing:.42em;font-size:12px;margin-bottom:16px}
+.hero h1{font-family:"Songti SC","STSong",serif;font-weight:600;
+  font-size:clamp(34px,7vw,56px);letter-spacing:.08em;color:var(--green);line-height:1.25}
+.hero .sub{margin:16px auto 0;max-width:640px;color:var(--muted);font-size:16px}
+.gold-line{width:72px;height:1px;background:var(--gold);margin:26px auto;position:relative}
+.gold-line::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;
+  background:var(--bg);border:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin:0 auto}
+.entry{display:block;text-align:left;text-decoration:none;border-radius:var(--radius);
+  padding:24px 22px;transition:transform .15s ease,box-shadow .15s ease}
+.entry:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.entry .step{font-size:12px;letter-spacing:.3em;opacity:.75}
+.entry h2{font-size:24px;margin:6px 0 6px;letter-spacing:.04em}
+.entry p{font-size:14px;opacity:.85}
+.entry.find{background:var(--green);color:#F7F2E2;border:1px solid var(--green)}
+.entry.sell{background:var(--surface);color:var(--ink);border:1px solid var(--gold)}
+.entry.sell h2{color:var(--green)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--green);font-size:15px}
+.stats-note{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+
+/* 区块 */
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-family:"Songti SC","STSong",serif;font-size:27px;color:var(--green);letter-spacing:.06em}
+.sec-head .hint{color:var(--muted);font-size:14px}
+.sec-rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:12px 0 20px}
+
+/* 搜索与筛选 */
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:0 16px;min-width:0}
+.search-box input{flex:1;min-width:0;border:none;background:none;padding:13px 0;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:999px;padding:11px 22px;font-size:15px;border:1px solid var(--green);
+  background:var(--green);color:#F7F2E2;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--green2)}
+.btn.ghost{background:var(--surface);color:var(--green);border-color:var(--gold)}
+.btn.ghost:hover{background:#FBF6E9}
+.btn.small{padding:7px 15px;font-size:13.5px}
+.btn.danger{background:var(--surface);color:var(--danger);border-color:#D8B4AC}
+.btn[disabled]{opacity:.55;cursor:wait}
+.filters{margin-top:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:6px 18px}
+.filters summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--green);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.filters summary::-webkit-details-marker{display:none}
+.filters summary .cnt{font-weight:400;color:var(--gold);font-size:13px}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:4px 0 16px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);
+  border-radius:10px;background:#FFFDF8;padding:10px 12px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field .err{display:none;color:var(--danger);font-size:12.5px;margin-top:4px}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--danger)}
+.field.bad .err{display:block}
+.filter-actions{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:16px;align-items:center}
+.sort-note{color:var(--muted);font-size:12.5px}
+
+/* 卡片 */
+.count-line{color:var(--muted);font-size:14px;margin:18px 0 12px}
+.count-line b{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.card:hover{border-color:var(--gold-soft);box-shadow:var(--shadow)}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;border:1px solid var(--gold-soft);background:#FBF6E9;color:#7A6435;
+  border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.green{border-color:#BCD2C4;background:#EEF5F0;color:var(--green)}
+.tag.grey{border-color:var(--line);background:var(--surface2);color:var(--muted)}
+.tag.example{border-color:var(--gold);color:var(--gold);font-weight:700}
+.card h3{font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+.card .meta{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto}
+.price{font-size:25px;font-weight:700;color:var(--green)}
+.orig{color:var(--muted);font-size:13px;text-decoration:line-through}
+.off{color:var(--gold);font-size:13px;font-weight:600}
+.card .foot{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px}
+.empty{background:var(--surface);border:1px dashed var(--gold-soft);border-radius:var(--radius);
+  padding:38px 22px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--green);margin-bottom:8px;font-size:18px}
+.empty .btn{margin-top:16px}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;
+  color:var(--muted);font-size:14px;flex-wrap:wrap}
+.loading{text-align:center;color:var(--muted);padding:34px 0}
+
+/* 流程 */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.flow .step-card{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px;min-width:0}
+.flow .no{font-family:"Songti SC","STSong",serif;color:var(--gold);font-size:15px;letter-spacing:.3em}
+.flow h3{color:var(--green);margin:8px 0 6px;font-size:17px}
+.flow p{color:var(--muted);font-size:14px}
+
+/* 求购 */
+.req-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;min-width:0}
+.req-card .grow{flex:1 1 220px;min-width:0}
+.req-card h3{font-size:17px;overflow-wrap:anywhere}
+.req-card .meta{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+.req-list{display:grid;gap:12px}
+
+/* 折叠介绍 */
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:12px;overflow:hidden}
+.acc summary{cursor:pointer;padding:17px 20px;font-weight:600;color:var(--green);
+  list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+.acc[open] summary::after{content:"–"}
+.acc .body{padding:0 20px 20px;color:#3C4A41;font-size:15px}
+.acc .body p{margin-bottom:10px}
+.acc .body ul{margin:0 0 10px 20px}
+.data-bar{margin:10px 0}
+.data-bar .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
+.data-bar .track{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.data-bar .fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;
+  text-align:center;color:var(--muted);font-size:13.5px}
+footer .slogan{font-family:"Songti SC","STSong",serif;color:var(--green);
+  font-size:17px;letter-spacing:.14em;margin-bottom:10px}
+
+/* 弹窗 */
+.overlay{position:fixed;inset:0;background:rgba(30,43,36,.45);z-index:80;
+  display:none;align-items:flex-end;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+@media(min-width:640px){.overlay{align-items:center}}
+.modal{background:var(--bg);border:1px solid var(--gold-soft);border-radius:20px;
+  width:min(580px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal-head{padding:20px 22px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.modal-head h3{font-family:"Songti SC","STSong",serif;color:var(--green);font-size:22px;line-height:1.35;overflow-wrap:anywhere}
+.modal-body{padding:14px 22px;overflow-y:auto;min-height:0}
+.modal-foot{padding:14px 22px 20px;border-top:1px solid var(--line);
+  display:flex;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:0 0 20px 20px}
+.modal-foot .btn{flex:1 1 auto}
+.x-btn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--muted);font-size:16px;line-height:1}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:7px 14px;font-size:14.5px;margin:10px 0}
+.kv dt{color:var(--muted)}
+.kv dd{overflow-wrap:anywhere}
+.notice{background:#FBF6E9;border:1px solid var(--gold-soft);border-radius:12px;
+  padding:12px 15px;font-size:13.5px;color:#6B5A33;margin:12px 0}
+.notice.green{background:#EEF5F0;border-color:#BCD2C4;color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-grid .full{grid-column:1/-1}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}.entries{grid-template-columns:1fr}}
+.code-big{font-size:32px;letter-spacing:.28em;text-align:center;color:var(--green);
+  font-weight:700;background:var(--surface);border:1px dashed var(--gold);
+  border-radius:14px;padding:16px 8px;margin:14px 0;overflow-wrap:anywhere}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* 管理员条 */
+.admin-bar{display:none;background:var(--green);color:#F7F2E2;border-radius:var(--radius);
+  padding:14px 18px;margin-top:18px;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-bar.open{display:flex}
+.admin-bar .btn{background:transparent;border-color:var(--gold);color:#F7F2E2}
+.deleted-note{color:var(--danger);font-weight:600;font-size:13px}
+
+/* 提示条 */
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:120;
+  background:var(--ink);color:#F7F2E2;border-radius:999px;padding:12px 20px;
+  display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);
+  transition:transform .25s ease;box-shadow:0 14px 34px rgba(0,0,0,.3);font-size:14.5px}
+#toast.open{transform:translate(-50%,0)}
+#toast button{background:none;border:none;color:var(--gold-soft);font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="seal">漂</span>
+      <span><b>教材漂流</b><small>校园循环书屋</small></span>
+    </a>
+    <nav class="main">
+      <a href="#find">找书</a>
+      <a href="#sell">卖书</a>
+      <a href="#requests">求购</a>
+      <a href="#about">项目介绍</a>
+      <button class="admin-btn" id="adminBtn" type="button">管理员登录</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="admin-bar" id="adminBar">
+    <span>管理员模式：你能管理全部发布和求购（含已删除的，可恢复）。</span>
+    <button class="btn small" id="adminRefresh" type="button">刷新全部数据</button>
+    <button class="btn small" id="adminLogout" type="button">退出管理员</button>
+  </div>
+
+  <div class="hero">
+    <p class="eyebrow">教 材 漂 流 · 校 园 循 环 书 屋</p>
+    <h1>让同一门课的卖家<br>和买家找到对方</h1>
+    <p class="sub">把毕业季「当废纸卖」的旧书，变成开学季「按课程买」的资源。
+      按专业 + 课程找书，校内当面验书，满意再付款。</p>
+    <div class="gold-line"></div>
+    <div class="entries">
+      <a class="entry find" href="#find">
+        <span class="step">第 一 步 · 买 方</span>
+        <h2>我要找书 →</h2>
+        <p>按课程搜本校在售教材，看品相和价格，联系卖家当面验书。</p>
+      </a>
+      <a class="entry sell" href="#sell" id="sellEntry">
+        <span class="step">第 一 步 · 卖 方</span>
+        <h2>我要卖书 →</h2>
+        <p>发布闲置教材，标清课程、版次和品相，等同校同学来买。</p>
+      </a>
+    </div>
+    <div class="stats">
+      <span class="stat"><b>108</b> 份问卷答卷</span>
+      <span class="stat"><b>68.51%</b> 想买二手却找不到</span>
+      <span class="stat"><b>74.07%</b> 愿意使用循环平台</span>
+      <span class="stat">售价约新书 <b>3–5 折</b></span>
+    </div>
+    <p class="stats-note">数据来自项目组问卷（理工类占 65.74%），样本不能代表全校。</p>
+  </div>
+
+  <section id="find">
+    <div class="sec-head"><h2>找书</h2><span class="hint">先搜书名或课程；找不到就登记求购，卖家能看到。</span></div>
+    <div class="sec-rule"></div>
+    <div class="search-row">
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="搜书名 / 课程 / 专业，如：数据结构" aria-label="搜索书名课程专业">
+      </div>
+      <button class="btn ghost" id="clearSearch" type="button">清除搜索</button>
+    </div>
+    <details class="filters" id="filterBox">
+      <summary>筛选与排序 <span class="cnt" id="filterCnt"></span></summary>
+      <div class="filter-grid">
+        <div class="field"><label for="fMajor">专业</label><select id="fMajor"><option value="">全部专业</option></select></div>
+        <div class="field"><label for="fCourse">课程</label><select id="fCourse"><option value="">全部课程</option></select></div>
+        <div class="field"><label for="fCond">品相</label>
+          <select id="fCond"><option value="">全部品相</option><option>全新</option><option>轻微笔记</option><option>明显笔记</option></select></div>
+        <div class="field"><label for="fStatus">状态</label>
+          <select id="fStatus"><option value="">全部状态</option><option>在售</option><option>已预订</option><option>已流转</option></select></div>
+        <div class="field"><label for="fPrice">价格</label>
+          <select id="fPrice"><option value="">不限价格</option><option value="0-15">15 元以内</option>
+          <option value="15-30">15–30 元</option><option value="30-50">30–50 元</option><option value="50-99999">50 元以上</option></select></div>
+        <div class="field"><label for="fSort">排序</label>
+          <select id="fSort"><option value="new">最新发布在前</option><option value="low">价格从低到高</option><option value="high">价格从高到低</option></select></div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn small ghost" id="clearFilters" type="button">清除全部筛选</button>
+        <span class="sort-note">示例记录不计入在售数量；已流转的书保留展示，方便看行情。</span>
+      </div>
+    </details>
+    <p class="count-line" id="countLine">正在加载在售教材…</p>
+    <div class="pager" id="pagerTop"></div>
+    <div class="grid" id="grid"><p class="loading">加载中…</p></div>
+    <div class="pager" id="pagerBottom"></div>
+  </section>
+
+  <section id="sell">
+    <div class="sec-head"><h2>卖书</h2><span class="hint">发布不用注册。发布后会给你一个管理码，凭它改价、下架、删除。</span></div>
+    <div class="sec-rule"></div>
+    <div class="flow">
+      <div class="step-card"><p class="no">壹</p><h3>发布闲置书</h3>
+        <p>标清课程、教材版次和品相（全新 / 轻微笔记 / 明显笔记），瑕疵如实写。</p></div>
+      <div class="step-card"><p class="no">贰</p><h3>同校同学联系你</h3>
+        <p>买家按课程找到你的书，通过你留的联系方式约校内交接。</p></div>
+      <div class="step-card"><p class="no">叁</p><h3>当面验书再付款</h3>
+        <p>校内当面或宿舍楼自提，验完书满意再付款，省邮费、免等待。</p></div>
+    </div>
+    <p style="text-align:center;margin-top:22px">
+      <button class="btn" id="openPublish" type="button">发布一本闲置教材</button>
+    </p>
+    <div class="notice" style="max-width:720px;margin:18px auto 0">
+      管理码只在发布成功时显示一次，本机浏览器会帮你记住；换手机或清了浏览器记录，
+      就要凭管理码才能管理自己的发布，请截图保存。联系方式会公开显示在书的详情里，只留你愿意公开的。
+    </div>
+  </section>
+
+  <section id="requests">
+    <div class="sec-head"><h2>求购</h2><span class="hint">没找到想要的书？登记求购，有这本书的同学能直接联系你。</span></div>
+    <div class="sec-rule"></div>
+    <p style="margin-bottom:16px"><button class="btn ghost" id="openRequest" type="button">登记求购</button></p>
+    <div class="req-list" id="reqList"><p class="loading">加载中…</p></div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><h2>项目介绍</h2><span class="hint">创新创业项目 · 第三组，牵头人黄灿伊。点开看细节。</span></div>
+    <div class="sec-rule"></div>
+
+    <details class="acc"><summary>项目定位与解决方案</summary><div class="body">
+      <p>面向本校有教材需求的学生：买方为各年级学生，卖方以毕业季和高年级学生为主，覆盖文理工科。
+        开学季集中采购、毕业季集中处理闲置、学期中零星交易——先用一门课切入，跑通流转闭环。</p>
+      <ul>
+        <li><b>按专业 + 课程精准匹配</b>：发布时标注课程与教材版本，搜索即命中本校在用教材，减少翻页与错版。</li>
+        <li><b>品相分级 + 消毒背书</b>：统一分级（全新 / 轻微笔记 / 明显笔记），回收书籍集中消毒后再流转。</li>
+        <li><b>校内当面交易 + 宿舍楼自提</b>：双方都是本校学生，当面验书、当面交付，省去邮寄成本与等待。</li>
+      </ul>
+      <p>运营闭环：招募双方 → 版本标注匹配 → 回收 · 消毒 · 转售；预售制控库存，先有买家意向再收书，
+        降低积压与改版风险。只转售、不复印，守版权边界。</p>
+    </div></details>
+
+    <details class="acc"><summary>问卷发现（108 份答卷）</summary><div class="body">
+      <p>问卷覆盖大一至大四，理工类占 65.74%，样本不能代表全校。75% 学生教材花费超 500 元，
+        88.89% 靠学校统一订购；68.51%（74 人）有过「想买二手却找不到」，73 人手头有闲置教材。</p>
+      <div class="data-bar"><div class="lab"><span>新书价格贵</span><b>67.59%</b></div><div class="track"><div class="fill" style="width:67.59%"></div></div></div>
+      <div class="data-bar"><div class="lab"><span>找不到二手教材</span><b>61.11%</b></div><div class="track"><div class="fill" style="width:61.11%"></div></div></div>
+      <div class="data-bar"><div class="lab"><span>交易不方便 / 要邮寄</span><b>36.11%</b></div><div class="track"><div class="fill" style="width:36.11%"></div></div></div>
+      <div class="data-bar"><div class="lab"><span>质量没保障</span><b>24.07%</b></div><div class="track"><div class="fill" style="width:24.07%"></div></div></div>
+      <div class="data-bar"><div class="lab"><span>卖书渠道少</span><b>16.67%</b></div><div class="track"><div class="fill" style="width:16.67%"></div></div></div>
+      <p>74.07% 表示「一定会或可能会」使用教材循环平台；版本与品相是主要顾虑。</p>
+    </div></details>
+
+    <details class="acc"><summary>团队分工</summary><div class="body">
+      <ul>
+        <li>牵头人：黄灿伊</li>
+        <li>产品：周鑫、刘文鑫、宋曦晨</li>
+        <li>市场调研：龚婉婷、艾力亚尔、潘启承</li>
+        <li>技术：黄麒云、阳鑫勇</li>
+        <li>财务：肖雯丽；运营：刘志伟</li>
+      </ul>
+      <p>团队规则：建群、线上会议、24 小时内回复；投票决策，少数服从多数；
+        任务分配、每周同步进度；按完成度月度复盘。</p>
+    </div></details>
+
+    <details class="acc"><summary>三阶段规划（目标，非已达成）</summary><div class="body">
+      <ul>
+        <li><b>2026.12–2027.3</b>：搭建按课程/专业匹配的教材库，跑通「回收—消毒—分级—转售」闭环；
+          目标流转教材 500 册、服务学生 200 人次。</li>
+        <li><b>2027.3–2027.9</b>：上线小程序覆盖全校主要专业，建立毕业季定点收购与预售机制；
+          目标注册用户 1000 人、年流转教材 2000 册。</li>
+        <li><b>2027.9–2028.1</b>：拓展跨校联盟与教材周边服务，打造绿色校园公益品牌；
+          目标覆盖 3 所高校、年流转教材 5000 册。</li>
+      </ul>
+      <p>以上均为规划目标，不是已经取得的成绩。</p>
+    </div></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="slogan">以一册旧书传千年文脉 · 用万卷流转融古今书香</p>
+    <p>教材漂流——校园循环书屋 · 第三组 · 只转售不复印 · 校内当面验书再付款</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var SUPABASE_URL = "https://qjjegalzrrsfpudvpufy.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFqamVnYWx6cnJzZnB1ZHZwdWZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5NzMzNzYsImV4cCI6MjExMjU0OTM3Nn0.3WhBzez8zH8SXE1wSflsNVBLebkChqaZviuY4jM5zQo";
+var PAGE_SIZE = 20;
+
+var state = {
+  listings: [], requests: [], page: 1,
+  admin: null, // {access_token, refresh_token, expires_at, email}
+  codes: {}, reqCodes: {}
+};
+try { state.codes = JSON.parse(localStorage.getItem("jp_codes") || "{}"); } catch(e) {}
+try { state.reqCodes = JSON.parse(localStorage.getItem("jp_req_codes") || "{}"); } catch(e) {}
+try { state.admin = JSON.parse(localStorage.getItem("jp_admin") || "null"); } catch(e) {}
+
+function esc(s){ return String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function money(v){ var n = Number(v); return isNaN(n) ? "—" : (Math.round(n*100)/100).toString().replace(/\.0+$/,"").replace(/(\.\d)0$/,"$1"); }
+function $(id){ return document.getElementById(id); }
+
+function saveCodes(){ try{ localStorage.setItem("jp_codes", JSON.stringify(state.codes)); }catch(e){} }
+function saveReqCodes(){ try{ localStorage.setItem("jp_req_codes", JSON.stringify(state.reqCodes)); }catch(e){} }
+function saveAdmin(){ try{
+  if(state.admin) localStorage.setItem("jp_admin", JSON.stringify(state.admin));
+  else localStorage.removeItem("jp_admin"); }catch(e){} }
+
+var toastTimer = null;
+function toast(msg, undoFn){
+  var t = $("toast");
+  t.innerHTML = "<span>" + esc(msg) + "</span>" +
+    (undoFn ? '<button type="button" id="toastUndo">撤销</button>' : "");
+  t.classList.add("open");
+  if(undoFn) $("toastUndo").onclick = function(){ hideToast(); undoFn(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, undoFn ? 9000 : 3600);
+}
+function hideToast(){ $("toast").classList.remove("open"); }
+
+/* ---------- Supabase REST / RPC（零依赖 fetch） ---------- */
+function apiHeaders(useAdmin){
+  var h = { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+  h["Authorization"] = "Bearer " + (useAdmin && state.admin ? state.admin.access_token : SUPABASE_ANON_KEY);
+  return h;
+}
+function restGet(path, useAdmin){
+  return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: apiHeaders(useAdmin) })
+    .then(function(r){ if(!r.ok) throw new Error("加载失败（" + r.status + "）"); return r.json(); });
+}
+function rpc(name, args, useAdmin){
+  return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+    method: "POST", headers: apiHeaders(useAdmin), body: JSON.stringify(args || {})
+  }).then(function(r){
+    return r.text().then(function(txt){
+      var data = null; try{ data = txt ? JSON.parse(txt) : null; }catch(e){}
+      if(!r.ok) throw new Error((data && (data.message || data.hint)) || ("操作失败（" + r.status + "）"));
+      return data;
+    });
+  });
+}
+function authLogin(email, password){
+  return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+    method: "POST",
+    headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, password: password })
+  }).then(function(r){ return r.json().then(function(d){
+    if(!r.ok || !d.access_token) throw new Error("邮箱或密码不对，请再检查一遍。");
+    return d; }); });
+}
+function authRefresh(){
+  if(!state.admin || !state.admin.refresh_token) return Promise.resolve(false);
+  return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+    method: "POST",
+    headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ refresh_token: state.admin.refresh_token })
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.access_token){
+      state.admin.access_token = d.access_token;
+      state.admin.refresh_token = d.refresh_token || state.admin.refresh_token;
+      state.admin.expires_at = Date.now() + (d.expires_in || 3600) * 1000;
+      saveAdmin(); return true;
+    }
+    state.admin = null; saveAdmin(); return false;
+  }).catch(function(){ return false; });
+}
+function ensureAdminFresh(){
+  if(!state.admin) return Promise.resolve(false);
+  if(state.admin.expires_at && state.admin.expires_at - Date.now() > 60000) return Promise.resolve(true);
+  return authRefresh();
+}
+
+/* ---------- 数据加载 ---------- */
+var LIST_COLS = "id,title,course,major,edition,condition,flaws,original_price,price,seller_name,contact,handover_place,status,is_example,created_at,updated_at";
+var REQ_COLS = "id,title,course,major,wanted_edition,max_price,contact,created_at";
+
+function loadAll(){
+  var jobs;
+  if(state.admin){
+    jobs = ensureAdminFresh().then(function(ok){
+      if(!ok){ updateAdminUI(); return loadPublic(); }
+      return Promise.all([
+        rpc("admin_list_listings", {}, true),
+        rpc("admin_list_requests", {}, true)
+      ]).then(function(res){
+        state.listings = res[0] || [];
+        state.requests = res[1] || [];
+      });
+    });
+  } else {
+    jobs = loadPublic();
+  }
+  return jobs.then(function(){
+    buildFilterOptions(); renderListings(); renderRequests();
+  }).catch(function(e){
+    $("grid").innerHTML = '<div class="empty"><h3>没加载出来</h3><p>' + esc(e.message) +
+      '</p><button class="btn" type="button" onclick="loadAll()">重新加载</button></div>';
+    $("countLine").textContent = "";
+  });
+}
+function loadPublic(){
+  return Promise.all([
+    restGet("listings?select=" + LIST_COLS + "&order=created_at.desc"),
+    restGet("requests?select=" + REQ_COLS + "&order=created_at.desc")
+  ]).then(function(res){
+    state.listings = res[0] || [];
+    state.requests = res[1] || [];
+  });
+}
+function distinct(key){
+  var seen = {}, out = [];
+  state.listings.forEach(function(b){
+    var v = (b[key] || "").trim();
+    if(v && !seen[v]){ seen[v] = 1; out.push(v); }
+  });
+  return out.sort();
+}
+function fillSelect(id, values, allLabel){
+  var sel = $(id), cur = sel.value;
+  sel.innerHTML = '<option value="">' + allLabel + "</option>" +
+    values.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join("");
+  sel.value = cur;
+}
+function buildFilterOptions(){
+  fillSelect("fMajor", distinct("major"), "全部专业");
+  fillSelect("fCourse", distinct("course"), "全部课程");
+}
+
+/* ---------- 找书列表 ---------- */
+function filteredListings(){
+  var q = $("q").value.trim().toLowerCase();
+  var major = $("fMajor").value, course = $("fCourse").value;
+  var cond = $("fCond").value, status = $("fStatus").value, price = $("fPrice").value;
+  var list = state.listings.filter(function(b){
+    if(q){
+      var hay = (b.title + " " + b.course + " " + b.major + " " + (b.edition||"")).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    if(major && b.major !== major) return false;
+    if(course && b.course !== course) return false;
+    if(cond && b.condition !== cond) return false;
+    if(status && b.status !== status) return false;
+    if(price){
+      var p = price.split("-"), v = Number(b.price);
+      if(v < Number(p[0]) || v > Number(p[1])) return false;
+    }
+    return true;
+  });
+  var sort = $("fSort").value;
+  list.sort(function(a,b){
+    if(sort === "low") return Number(a.price) - Number(b.price);
+    if(sort === "high") return Number(b.price) - Number(a.price);
+    return new Date(b.created_at) - new Date(a.created_at);
+  });
+  return list;
+}
+function activeFilterCount(){
+  var n = 0;
+  ["fMajor","fCourse","fCond","fStatus","fPrice"].forEach(function(id){ if($(id).value) n++; });
+  if($("fSort").value !== "new") n++;
+  return n;
+}
+function cardHTML(b){
+  var off = "";
+  if(b.original_price && Number(b.original_price) > 0){
+    var zhe = Math.round(Number(b.price) / Number(b.original_price) * 100) / 10;
+    if(zhe > 0 && zhe < 10) off = '<span class="off">约 ' + zhe + ' 折</span>';
+  }
+  var tags = "";
+  if(b.is_example) tags += '<span class="tag example">示例</span>';
+  tags += '<span class="tag green">' + esc(b.course) + "</span>";
+  tags += '<span class="tag">' + esc(b.condition) + "</span>";
+  tags += '<span class="tag' + (b.status === "在售" ? " green" : " grey") + '">' + esc(b.status) + "</span>";
+  if(b.deleted_at) tags += '<span class="tag grey">已删除</span>';
+  return '<article class="card"><div class="tags">' + tags + "</div>" +
+    "<h3>" + esc(b.title) + "</h3>" +
+    '<p class="meta">' + esc(b.major) + (b.edition ? " · " + esc(b.edition) : "") +
+      "<br>卖家：" + esc(b.seller_name) + " · " + esc(b.handover_place || "校内当面交接") + "</p>" +
+    '<div class="price-row"><span class="price">¥' + money(b.price) + "</span>" +
+      (b.original_price ? '<span class="orig">原价 ¥' + money(b.original_price) + "</span>" : "") + off + "</div>" +
+    '<div class="foot"><button class="btn small" type="button" data-detail="' + b.id + '">看详情 / 联系卖家</button></div>' +
+    "</article>";
+}
+function pagerHTML(totalPages){
+  if(totalPages <= 1) return "";
+  return '<button class="btn small ghost" type="button" data-page="prev"' +
+    (state.page <= 1 ? " disabled" : "") + ">上一页</button>" +
+    "<span>共 " + state._filteredTotal + " 条 · 第 " + state.page + " / " + totalPages + " 页 · 每页 " + PAGE_SIZE + " 条</span>" +
+    '<button class="btn small ghost" type="button" data-page="next"' +
+    (state.page >= totalPages ? " disabled" : "") + ">下一页</button>";
+}
+function renderListings(){
+  var list = filteredListings();
+  state._filteredTotal = list.length;
+  var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if(state.page > totalPages) state.page = totalPages;
+  var onSale = state.listings.filter(function(b){
+    return !b.is_example && !b.deleted_at && b.status === "在售"; }).length;
+  var ex = state.listings.filter(function(b){ return b.is_example && !b.deleted_at; }).length;
+  $("countLine").innerHTML = "找到 <b>" + list.length + "</b> 本教材 · 全站真正在售 <b>" + onSale +
+    "</b> 本" + (ex ? "（另有 " + ex + " 条示例，不计入在售）" : "");
+  var n = activeFilterCount();
+  $("filterCnt").textContent = n ? "已选 " + n + " 项" : "";
+  var grid = $("grid");
+  if(!list.length){
+    var q = $("q").value.trim();
+    grid.innerHTML = '<div class="empty"><h3>没找到这本书</h3>' +
+      "<p>可能还没人发布。登记一条求购，有这本书的同学能直接联系你；也可以清掉筛选再看看。</p>" +
+      '<button class="btn" type="button" id="emptyReq">登记求购' + (q ? "《" + esc(q) + "》" : "") + "</button> " +
+      '<button class="btn ghost" type="button" id="emptyClear">清除搜索和筛选</button></div>';
+    $("emptyReq").onclick = function(){ openRequestForm(q); };
+    $("emptyClear").onclick = clearSearchAndFilters;
+  } else {
+    var start = (state.page - 1) * PAGE_SIZE;
+    grid.innerHTML = list.slice(start, start + PAGE_SIZE).map(cardHTML).join("");
+    grid.querySelectorAll("[data-detail]").forEach(function(btn){
+      btn.onclick = function(){ openDetail(btn.getAttribute("data-detail")); };
+    });
+  }
+  $("pagerTop").innerHTML = pagerHTML(totalPages);
+  $("pagerBottom").innerHTML = pagerHTML(totalPages);
+  document.querySelectorAll("[data-page]").forEach(function(btn){
+    btn.onclick = function(){
+      state.page += btn.getAttribute("data-page") === "next" ? 1 : -1;
+      renderListings();
+      $("find").scrollIntoView({ behavior: "smooth" });
+    };
+  });
+}
+function clearSearchAndFilters(){
+  $("q").value = "";
+  ["fMajor","fCourse","fCond","fStatus","fPrice"].forEach(function(id){ $(id).value = ""; });
+  $("fSort").value = "new";
+  state.page = 1; renderListings();
+}
+
+/* ---------- 求购列表 ---------- */
+function renderRequests(){
+  var box = $("reqList");
+  var list = state.requests.slice().sort(function(a,b){
+    return new Date(b.created_at) - new Date(a.created_at); });
+  if(!list.length){
+    box.innerHTML = '<div class="empty"><h3>还没有求购</h3><p>找不到想要的教材时，在这里登记，卖家能看到。</p></div>';
+    return;
+  }
+  box.innerHTML = list.map(function(r){
+    var mine = !!state.reqCodes[r.id];
+    return '<article class="req-card"><div class="grow">' +
+      "<h3>求购《" + esc(r.title) + "》" +
+        (r.deleted_at ? ' <span class="deleted-note">已删除</span>' : "") + "</h3>" +
+      '<p class="meta">' + esc(r.major) + " · " + esc(r.course) +
+        (r.wanted_edition ? " · 期望版次：" + esc(r.wanted_edition) : "") +
+        (r.max_price ? " · 可接受 ¥" + money(r.max_price) + " 以内" : "") +
+        "<br>联系方式：" + esc(r.contact) + "</p></div>" +
+      '<div class="action-row" style="margin:0">' +
+        '<button class="btn small ghost" type="button" data-copy="' + esc(r.contact) + '">复制联系方式</button>' +
+        ((mine || state.admin) && !r.deleted_at
+          ? '<button class="btn small danger" type="button" data-delreq="' + r.id + '">删除求购</button>' : "") +
+        (state.admin && r.deleted_at
+          ? '<button class="btn small ghost" type="button" data-restorereq="' + r.id + '">恢复</button>' : "") +
+      "</div></article>";
+  }).join("");
+  box.querySelectorAll("[data-copy]").forEach(function(b){
+    b.onclick = function(){ copyText(b.getAttribute("data-copy"), "联系方式已复制"); };
+  });
+  box.querySelectorAll("[data-delreq]").forEach(function(b){
+    b.onclick = function(){ deleteRequest(b.getAttribute("data-delreq")); };
+  });
+  box.querySelectorAll("[data-restorereq]").forEach(function(b){
+    b.onclick = function(){
+      rpc("admin_restore_request", { p_id: b.getAttribute("data-restorereq") }, true)
+        .then(function(){ toast("求购已恢复"); loadAll(); })
+        .catch(function(e){ toast(e.message); });
+    };
+  });
+}
+function copyText(text, msg){
+  function done(){ toast(msg || "已复制"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------- 弹窗 ---------- */
+function openModal(html){
+  $("modalBox").innerHTML = html;
+  $("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(){
+  $("overlay").classList.remove("open");
+  $("modalBox").innerHTML = "";
+  document.body.style.overflow = "";
+}
+$("overlay").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+function modalShell(title, body, foot){
+  return '<div class="modal-head"><h3>' + title + '</h3>' +
+    '<button class="x-btn" type="button" aria-label="关闭" onclick="closeModal()">✕</button></div>' +
+    '<div class="modal-body">' + body + "</div>" +
+    '<div class="modal-foot">' + foot + "</div>";
+}
+function confirmModal(title, text, okLabel, onOk){
+  openModal(modalShell(title, "<p>" + text + "</p>",
+    '<button class="btn ghost" type="button" onclick="closeModal()">取消</button>' +
+    '<button class="btn danger" type="button" id="confirmOk">' + okLabel + "</button>"));
+  $("confirmOk").onclick = function(){ closeModal(); onOk(); };
+}
+
+/* ---------- 详情与卖家/管理员操作 ---------- */
+function findListing(id){
+  return state.listings.filter(function(b){ return b.id === id; })[0];
+}
+function canManage(b){
+  return !!state.admin || !!state.codes[b.id];
+}
+function openDetail(id){
+  var b = findListing(id);
+  if(!b) return;
+  var mine = canManage(b);
+  var body =
+    (b.is_example ? '<div class="notice">这是示例记录（来自项目调研举例），不是真实在售。真实发布后，详情就长这样。</div>' : "") +
+    (b.deleted_at ? '<div class="notice">这条发布已被删除，管理员可恢复。</div>' : "") +
+    '<dl class="kv">' +
+    "<dt>课程</dt><dd>" + esc(b.course) + "</dd>" +
+    "<dt>专业</dt><dd>" + esc(b.major) + "</dd>" +
+    "<dt>教材版次</dt><dd>" + esc(b.edition || "未标注，联系卖家确认") + "</dd>" +
+    "<dt>品相</dt><dd>" + esc(b.condition) + "</dd>" +
+    "<dt>瑕疵说明</dt><dd>" + esc(b.flaws || "无") + "</dd>" +
+    "<dt>售价</dt><dd><b>¥" + money(b.price) + "</b>" +
+      (b.original_price ? "（原价 ¥" + money(b.original_price) + "，平台售价约为新书 3–5 折，仅供参考）" : "") + "</dd>" +
+    "<dt>状态</dt><dd>" + esc(b.status) + "</dd>" +
+    "<dt>卖家</dt><dd>" + esc(b.seller_name) + "</dd>" +
+    "<dt>联系方式</dt><dd>" + esc(b.contact) + "</dd>" +
+    "<dt>交接地点</dt><dd>" + esc(b.handover_place || "校内当面交接") + "</dd>" +
+    "</dl>" +
+    '<div class="notice green">交易流程：联系卖家约时间 → 校内当面验书（核对版次、笔记、缺页）→ 满意再付款。本站不收钱、没有在线支付。</div>';
+  if(mine && !b.deleted_at){
+    body += '<div class="action-row">' +
+      '<button class="btn small ghost" type="button" id="dEdit">编辑</button>' +
+      (b.status !== "已预订" ? '<button class="btn small ghost" type="button" id="dReserve">标记已预订</button>' : "") +
+      (b.status !== "已流转" ? '<button class="btn small ghost" type="button" id="dDone">标记已流转</button>' : "") +
+      (b.status !== "在售" ? '<button class="btn small ghost" type="button" id="dBack">改回在售</button>' : "") +
+      '<button class="btn small danger" type="button" id="dDelete">删除发布</button></div>' +
+      '<p class="sort-note" style="margin-top:8px">' +
+      (state.admin ? "你正在用管理员权限管理这条发布。" : "这是你发布的，本机已记住管理码。") + "</p>";
+  } else if(state.admin && b.deleted_at){
+    body += '<div class="action-row"><button class="btn small ghost" type="button" id="dRestore">恢复这条发布</button></div>';
+  } else if(!b.is_example){
+    body += '<details class="filters" style="margin-top:14px"><summary>我是卖家，输入管理码管理这本书</summary>' +
+      '<div class="field" style="padding-bottom:14px"><label for="codeInput">管理码（发布成功时给你的 8 位码）</label>' +
+      '<input id="codeInput" maxlength="12" placeholder="如 AB3K9XYZ" autocomplete="off"></div>' +
+      '<div class="filter-actions"><button class="btn small" type="button" id="codeOk">验证管理码</button></div></details>';
+  }
+  openModal(modalShell("《" + esc(b.title) + "》", body,
+    '<button class="btn ghost" type="button" onclick="closeModal()">取消</button>' +
+    '<button class="btn" type="button" id="dCopy">复制卖家联系方式</button>'));
+  $("dCopy").onclick = function(){ copyText(b.contact, "卖家联系方式已复制"); };
+  if($("dEdit")) $("dEdit").onclick = function(){ openPublishForm(b); };
+  if($("dReserve")) $("dReserve").onclick = function(){ setStatus(b, "已预订"); };
+  if($("dDone")) $("dDone").onclick = function(){ setStatus(b, "已流转"); };
+  if($("dBack")) $("dBack").onclick = function(){ setStatus(b, "在售"); };
+  if($("dDelete")) $("dDelete").onclick = function(){
+    confirmModal("删除这条发布？",
+      "《" + esc(b.title) + "》删除后买家就看不到了。删错了可以在提示条里点「撤销」恢复。",
+      "确认删除", function(){ deleteListing(b); });
+  };
+  if($("dRestore")) $("dRestore").onclick = function(){
+    rpc("admin_restore_listing", { p_id: b.id }, true)
+      .then(function(){ toast("发布已恢复"); closeModal(); loadAll(); })
+      .catch(function(e){ toast(e.message); });
+  };
+  if($("codeOk")) $("codeOk").onclick = function(){
+    var code = $("codeInput").value.trim().toUpperCase();
+    if(!code){ toast("先输入管理码"); return; }
+    // 用改回当前状态做一次无害验证: 状态不变,码对才返回 true
+    rpc("set_listing_status", { p_id: b.id, p_code: code, p_status: b.status })
+      .then(function(ok){
+        if(ok){
+          state.codes[b.id] = code; saveCodes();
+          toast("管理码正确，已记住"); openDetail(b.id);
+        } else toast("管理码不对，请核对后再试");
+      }).catch(function(e){ toast(e.message); });
+  };
+}
+function setStatus(b, status){
+  var prev = b.status;
+  var call = state.admin
+    ? rpc("admin_set_listing_status", { p_id: b.id, p_status: status }, true)
+    : rpc("set_listing_status", { p_id: b.id, p_code: state.codes[b.id] || "", p_status: status });
+  call.then(function(ok){
+    if(!ok){ toast("没改成：管理码可能不对"); return; }
+    closeModal();
+    toast("已标记为「" + status + "」", function(){
+      var back = state.admin
+        ? rpc("admin_set_listing_status", { p_id: b.id, p_status: prev }, true)
+        : rpc("set_listing_status", { p_id: b.id, p_code: state.codes[b.id] || "", p_status: prev });
+      back.then(function(){ toast("已改回「" + prev + "」"); loadAll(); });
+    });
+    loadAll();
+  }).catch(function(e){ toast(e.message); });
+}
+function deleteListing(b){
+  var call = state.admin
+    ? rpc("admin_delete_listing", { p_id: b.id }, true)
+    : rpc("delete_listing", { p_id: b.id, p_code: state.codes[b.id] || "" });
+  call.then(function(ok){
+    if(!ok){ toast("没删掉：管理码可能不对"); return; }
+    toast("发布已删除", function(){
+      var back = state.admin
+        ? rpc("admin_restore_listing", { p_id: b.id }, true)
+        : rpc("restore_listing", { p_id: b.id, p_code: state.codes[b.id] || "" });
+      back.then(function(){ toast("发布已恢复"); loadAll(); });
+    });
+    loadAll();
+  }).catch(function(e){ toast(e.message); });
+}
+function deleteRequest(id){
+  confirmModal("删除这条求购？", "删除后卖家就看不到了。删错了可以在提示条里点「撤销」恢复。",
+    "确认删除", function(){
+      var call = state.admin
+        ? rpc("admin_delete_request", { p_id: id }, true)
+        : rpc("delete_request", { p_id: id, p_code: state.reqCodes[id] || "" });
+      call.then(function(ok){
+        if(!ok){ toast("没删掉：管理码可能不对"); return; }
+        toast("求购已删除", function(){
+          var back = state.admin
+            ? rpc("admin_restore_request", { p_id: id }, true)
+            : rpc("restore_request", { p_id: id, p_code: state.reqCodes[id] || "" });
+          back.then(function(){ toast("求购已恢复"); loadAll(); });
+        });
+        loadAll();
+      }).catch(function(e){ toast(e.message); });
+    });
+}
+
+/* ---------- 发布 / 编辑表单 ---------- */
+function fieldHTML(id, label, inner, err, full){
+  return '<div class="field' + (full ? " full" : "") + '" id="wrap-' + id + '">' +
+    '<label for="' + id + '">' + label + "</label>" + inner +
+    '<p class="err">' + err + "</p></div>";
+}
+function openPublishForm(existing){
+  var b = existing || {};
+  var body =
+    '<div class="notice">联系方式会<b>公开显示</b>在详情里，只留你愿意公开的（微信号 / 手机号 / QQ 均可）。' +
+    "本站不收钱，交易校内当面验书再付款。</div>" +
+    '<div class="form-grid">' +
+    fieldHTML("pTitle","书名 *",'<input id="pTitle" maxlength="120" value="' + esc(b.title||"") + '" placeholder="如：数据结构教程">',"请填书名",true) +
+    fieldHTML("pCourse","课程 *",'<input id="pCourse" maxlength="80" value="' + esc(b.course||"") + '" placeholder="如：数据结构">',"请填课程名") +
+    fieldHTML("pMajor","专业 *",'<input id="pMajor" maxlength="80" value="' + esc(b.major||"") + '" placeholder="如：计算机类">',"请填专业") +
+    fieldHTML("pEdition","教材版次",'<input id="pEdition" maxlength="80" value="' + esc(b.edition||"") + '" placeholder="如：第3版 / 2024年版">',"") +
+    fieldHTML("pCond","品相 *",'<select id="pCond">' +
+      ["全新","轻微笔记","明显笔记"].map(function(c){
+        return '<option' + (b.condition === c ? " selected" : "") + ">" + c + "</option>"; }).join("") +
+      "</select>","请选择品相") +
+    fieldHTML("pFlaws","瑕疵说明",'<input id="pFlaws" maxlength="300" value="' + esc(b.flaws||"") + '" placeholder="笔记/缺页/破损，如实写">',"") +
+    fieldHTML("pOrig","原价（元）",'<input id="pOrig" type="number" min="0" step="0.01" value="' + (b.original_price==null?"":b.original_price) + '" placeholder="如：65">',"原价要填 0 以上的数字") +
+    fieldHTML("pPrice","售价（元）*",'<input id="pPrice" type="number" min="0" step="0.01" value="' + (b.price==null?"":b.price) + '" placeholder="参考新书 3–5 折">',"请填售价（0 以上）") +
+    fieldHTML("pSeller","你的称呼 *",'<input id="pSeller" maxlength="40" value="' + esc(b.seller_name||"") + '" placeholder="如：大三学姐">',"请填称呼") +
+    fieldHTML("pContact","联系方式（公开）*",'<input id="pContact" maxlength="80" value="' + esc(b.contact||"") + '" placeholder="微信号 / 手机号 / QQ">',"请填联系方式") +
+    fieldHTML("pPlace","校内交接地点",'<input id="pPlace" maxlength="120" value="' + esc(b.handover_place||"") + '" placeholder="如：图书馆门口 / 3号宿舍楼自提">',"",true) +
+    "</div>";
+  openModal(modalShell(existing ? "编辑发布" : "发布闲置教材", body,
+    '<button class="btn ghost" type="button" onclick="closeModal()">取消</button>' +
+    '<button class="btn" type="button" id="publishOk">' + (existing ? "保存修改" : "发布") + "</button>"));
+  $("publishOk").onclick = function(){ submitPublish(existing); };
+}
+function markBad(id, bad){ $("wrap-" + id).classList.toggle("bad", !!bad); return !bad; }
+function submitPublish(existing){
+  var v = {
+    title: $("pTitle").value.trim(), course: $("pCourse").value.trim(),
+    major: $("pMajor").value.trim(), edition: $("pEdition").value.trim(),
+    condition: $("pCond").value, flaws: $("pFlaws").value.trim(),
+    orig: $("pOrig").value.trim(), price: $("pPrice").value.trim(),
+    seller: $("pSeller").value.trim(), contact: $("pContact").value.trim(),
+    place: $("pPlace").value.trim()
+  };
+  var ok = true;
+  ok = markBad("pTitle", !v.title) && ok;
+  ok = markBad("pCourse", !v.course) && ok;
+  ok = markBad("pMajor", !v.major) && ok;
+  ok = markBad("pSeller", !v.seller) && ok;
+  ok = markBad("pContact", !v.contact) && ok;
+  ok = markBad("pPrice", v.price === "" || isNaN(Number(v.price)) || Number(v.price) < 0) && ok;
+  ok = markBad("pOrig", v.orig !== "" && (isNaN(Number(v.orig)) || Number(v.orig) < 0)) && ok;
+  if(!ok){ toast("有几项没填对，红框处补一下"); return; }
+  var args = {
+    p_title: v.title, p_course: v.course, p_major: v.major, p_edition: v.edition,
+    p_condition: v.condition, p_flaws: v.flaws,
+    p_original_price: v.orig === "" ? null : Number(v.orig),
+    p_price: Number(v.price), p_seller_name: v.seller,
+    p_contact: v.contact, p_handover_place: v.place
+  };
+  var btn = $("publishOk"); btn.disabled = true; btn.textContent = "提交中…";
+  var call;
+  if(existing && state.admin){
+    args.p_id = existing.id;
+    call = rpc("admin_update_listing", args, true);
+  } else if(existing){
+    args.p_id = existing.id; args.p_code = state.codes[existing.id] || "";
+    call = rpc("update_listing", args);
+  } else {
+    call = rpc("create_listing", args);
+  }
+  call.then(function(res){
+    if(existing){
+      if(res !== true){ toast("没保存成：管理码可能不对"); btn.disabled = false; return; }
+      closeModal(); toast("修改已保存"); loadAll();
+    } else {
+      state.codes[res.id] = res.manage_code; saveCodes();
+      openModal(modalShell("发布成功",
+        "<p>《" + esc(v.title) + "》已经上架，买家按课程就能搜到。</p>" +
+        "<p style='margin-top:10px'>你的管理码（改价、下架、删除都要用它）：</p>" +
+        '<div class="code-big">' + esc(res.manage_code) + "</div>" +
+        '<div class="notice">管理码只显示这一次。本机浏览器已帮你记住；换手机或清了浏览器记录，' +
+        "就要输入这个码才能管理。请截图保存，不要发给别人。</div>",
+        '<button class="btn ghost" type="button" id="copyCode">复制管理码</button>' +
+        '<button class="btn" type="button" onclick="closeModal()">知道了</button>'));
+      $("copyCode").onclick = function(){ copyText(res.manage_code, "管理码已复制"); };
+      loadAll();
+    }
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = existing ? "保存修改" : "发布";
+    toast(e.message);
+  });
+}
+
+/* ---------- 求购表单 ---------- */
+function openRequestForm(prefillTitle){
+  var body =
+    '<div class="notice">联系方式会<b>公开显示</b>在求购列表里，有这本书的同学会直接联系你。只留你愿意公开的。</div>' +
+    '<div class="form-grid">' +
+    fieldHTML("rTitle","想要的书名 *",'<input id="rTitle" maxlength="120" value="' + esc(prefillTitle||"") + '" placeholder="如：高等数学（下册）">',"请填书名",true) +
+    fieldHTML("rCourse","课程 *",'<input id="rCourse" maxlength="80" placeholder="如：高等数学">',"请填课程名") +
+    fieldHTML("rMajor","专业 *",'<input id="rMajor" maxlength="80" placeholder="如：土木类">',"请填专业") +
+    fieldHTML("rEdition","期望版次",'<input id="rEdition" maxlength="80" placeholder="如：第7版，不限可空">',"") +
+    fieldHTML("rMax","可接受价格上限（元）",'<input id="rMax" type="number" min="0" step="0.01" placeholder="如：30，可空">',"价格要填 0 以上的数字") +
+    fieldHTML("rContact","联系方式（公开）*",'<input id="rContact" maxlength="80" placeholder="微信号 / 手机号 / QQ">',"请填联系方式") +
+    "</div>";
+  openModal(modalShell("登记求购", body,
+    '<button class="btn ghost" type="button" onclick="closeModal()">取消</button>' +
+    '<button class="btn" type="button" id="requestOk">登记</button>'));
+  $("requestOk").onclick = function(){
+    var v = { title: $("rTitle").value.trim(), course: $("rCourse").value.trim(),
+      major: $("rMajor").value.trim(), edition: $("rEdition").value.trim(),
+      max: $("rMax").value.trim(), contact: $("rContact").value.trim() };
+    var ok = true;
+    ok = markBad("rTitle", !v.title) && ok;
+    ok = markBad("rCourse", !v.course) && ok;
+    ok = markBad("rMajor", !v.major) && ok;
+    ok = markBad("rContact", !v.contact) && ok;
+    ok = markBad("rMax", v.max !== "" && (isNaN(Number(v.max)) || Number(v.max) < 0)) && ok;
+    if(!ok){ toast("有几项没填对，红框处补一下"); return; }
+    var btn = $("requestOk"); btn.disabled = true; btn.textContent = "提交中…";
+    rpc("create_request", {
+      p_title: v.title, p_course: v.course, p_major: v.major,
+      p_wanted_edition: v.edition,
+      p_max_price: v.max === "" ? null : Number(v.max),
+      p_contact: v.contact
+    }).then(function(res){
+      state.reqCodes[res.id] = res.manage_code; saveReqCodes();
+      openModal(modalShell("求购已登记",
+        "<p>求购《" + esc(v.title) + "》已出现在求购列表，有书的同学会联系你。</p>" +
+        "<p style='margin-top:10px'>你的管理码（删除这条求购要用）：</p>" +
+        '<div class="code-big">' + esc(res.manage_code) + "</div>" +
+        '<div class="notice">管理码只显示这一次，本机浏览器已帮你记住。换手机时凭它删除，请截图保存。</div>',
+        '<button class="btn ghost" type="button" id="copyReqCode">复制管理码</button>' +
+        '<button class="btn" type="button" onclick="closeModal()">知道了</button>'));
+      $("copyReqCode").onclick = function(){ copyText(res.manage_code, "管理码已复制"); };
+      loadAll();
+    }).catch(function(e){
+      btn.disabled = false; btn.textContent = "登记"; toast(e.message);
+    });
+  };
+}
+
+/* ---------- 管理员登录 ---------- */
+function updateAdminUI(){
+  var on = !!state.admin;
+  $("adminBar").classList.toggle("open", on);
+  var btn = $("adminBtn");
+  btn.classList.toggle("on", on);
+  btn.textContent = on ? "管理员已登录" : "管理员登录";
+}
+function openAdminLogin(){
+  if(state.admin){
+    confirmModal("退出管理员？", "退出后恢复普通访客视图，你的管理员账号不受影响。",
+      "退出", function(){
+        state.admin = null; saveAdmin(); updateAdminUI(); loadAll();
+        toast("已退出管理员");
+      });
+    return;
+  }
+  var body =
+    '<div class="notice green">普通学生找书、发布、登记求购都不用登录。这里只给项目管理员（牵头人）管理全部发布和求购。</div>' +
+    '<div class="form-grid">' +
+    fieldHTML("aEmail","管理员邮箱",'<input id="aEmail" type="email" autocomplete="username" placeholder="管理员邮箱">',"请填邮箱",true) +
+    fieldHTML("aPass","密码",'<input id="aPass" type="password" autocomplete="current-password" placeholder="管理员密码">',"请填密码",true) +
+    "</div>";
+  openModal(modalShell("管理员登录", body,
+    '<button class="btn ghost" type="button" onclick="closeModal()">取消</button>' +
+    '<button class="btn" type="button" id="adminOk">登录</button>'));
+  $("adminOk").onclick = function(){
+    var email = $("aEmail").value.trim(), pass = $("aPass").value;
+    var ok = markBad("aEmail", !email); ok = markBad("aPass", !pass) && ok;
+    if(!ok) return;
+    var btn = $("adminOk"); btn.disabled = true; btn.textContent = "登录中…";
+    authLogin(email, pass).then(function(d){
+      state.admin = {
+        access_token: d.access_token, refresh_token: d.refresh_token,
+        expires_at: Date.now() + (d.expires_in || 3600) * 1000,
+        email: (d.user && d.user.email) || email
+      };
+      saveAdmin(); updateAdminUI(); closeModal();
+      toast("管理员登录成功");
+      loadAll();
+    }).catch(function(e){
+      btn.disabled = false; btn.textContent = "登录"; toast(e.message);
+    });
+  };
+}
+
+/* ---------- 绑定与启动 ---------- */
+$("q").addEventListener("input", function(){ state.page = 1; renderListings(); });
+["fMajor","fCourse","fCond","fStatus","fPrice","fSort"].forEach(function(id){
+  $(id).addEventListener("change", function(){ state.page = 1; renderListings(); });
+});
+$("clearSearch").onclick = function(){ $("q").value = ""; state.page = 1; renderListings(); };
+$("clearFilters").onclick = clearSearchAndFilters;
+$("openPublish").onclick = function(){ openPublishForm(null); };
+$("sellEntry").addEventListener("click", function(){ /* 先滚动到卖书区,由按钮打开表单 */ });
+$("openRequest").onclick = function(){ openRequestForm(""); };
+$("adminBtn").onclick = openAdminLogin;
+$("adminLogout").onclick = openAdminLogin;
+$("adminRefresh").onclick = function(){ loadAll(); toast("已刷新"); };
+document.querySelectorAll(".acc").forEach(function(d){
+  d.addEventListener("toggle", function(){
+    if(d.open) document.querySelectorAll(".acc").forEach(function(o){ if(o !== d) o.open = false; });
+  });
+});
+updateAdminUI();
+loadAll();
+</script>
+</body>
+</html>
